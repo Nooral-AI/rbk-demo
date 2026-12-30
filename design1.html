@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RBK Maths &amp; Physics Hub | rbkmathsphysics.in | Design 1: Sainik Heritage Royal Academic</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #FAF8F3;
+    color: #1E293B;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  h1, h2, h3 { font-family: 'Georgia', 'Times New Roman', serif; line-height: 1.22; }
+  a { text-decoration: none; color: inherit; }
+
+  /* Demo Preview Ribbon */
+  .demo-ribbon {
+    background: #111827;
+    color: #F8FAFC;
+    font-size: 12.5px;
+    padding: 7px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .demo-ribbon span.tag {
+    background: #C89B3C;
+    color: #0B1F3A;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.4px;
+  }
+  .admin-open-btn {
+    background: #F59E0B;
+    color: #0F172A;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .admin-open-btn:hover { filter: brightness(1.08); }
+
+  /* Navbar */
+  header {
+    background: #0B1F3A;
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 13px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 11px; }
+  .brand-crest {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    background: #C89B3C;
+    color: #0B1F3A;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 17px; letter-spacing: -0.5px;
+  }
+  .brand-title { font-size: 18px; font-weight: 800; font-family: 'Georgia', 'Times New Roman', serif; }
+  .brand-domain { font-size: 12px; opacity: 0.8; }
+  nav.links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14.5px; font-weight: 600; color: #E2E8F0; }
+  nav.links a:hover { color: #C89B3C; }
+  .nav-cta {
+    background: #C89B3C;
+    color: #0B1F3A !important;
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-weight: 800;
+  }
+
+  /* Running Train Notice Ticker */
+  .ticker-bar {
+    background: #C89B3C;
+    color: #0B1F3A;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .ticker-label {
+    background: #0B1F3A;
+    color: #FFFFFF;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 2;
+  }
+  .ticker-track-wrap { flex: 1; overflow: hidden; white-space: nowrap; }
+  .ticker-track {
+    display: inline-block;
+    padding-left: 24px;
+    animation: trainMove 38s linear infinite;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+  .ticker-item { display: inline-block; margin-right: 48px; }
+  .ticker-item:hover { text-decoration: underline; }
+  @keyframes trainMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0B1F3A 0%, #15345E 65%, #1E4478 100%);
+    color: #FFFFFF;
+    padding: 52px 20px 56px 20px;
+    border-bottom: 1px solid #E2D9C5;
+  }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .hero-pill {
+    display: inline-block;
+    background: #FEF3C7;
+    color: #926A1B;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    margin-bottom: 14px;
+  }
+  .hero h1 { font-size: 38px; margin-bottom: 14px; }
+  .hero p.lead { font-size: 17px; color: #DBEAFE; margin-bottom: 22px; max-width: 620px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary { background: #C89B3C; color: #0B1F3A; }
+  .btn-wa { background: #15803D; color: #FFFFFF; }
+  .btn-outline {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255,255,255,0.45);
+  }
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .trust-box {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 9px;
+    padding: 12px 14px;
+  }
+  .trust-num { font-size: 20px; font-weight: 900; color: #C89B3C; }
+  .trust-lbl { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+
+  .mentor-card {
+    background: rgba(255,255,255,0.09);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+  .mentor-badge {
+    display: inline-block;
+    background: #C89B3C;
+    color: #0B1F3A;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .mentor-card h3 { font-size: 22px; margin-bottom: 6px; }
+  .mentor-card p { font-size: 14.5px; color: #DBEAFE; margin-bottom: 14px; }
+  .mentor-list { list-style: none; font-size: 14px; }
+  .mentor-list li { padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.2); }
+
+  /* Sections */
+  section { padding: 48px 20px; }
+  section.alt { background: #F3EFE6; }
+  .sec-head { margin-bottom: 24px; }
+  .sec-kicker {
+    font-size: 12.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.8px; color: #926A1B; margin-bottom: 6px;
+  }
+  .sec-head h2 { font-size: 29px; color: #0B1F3A; margin-bottom: 6px; }
+  .sec-head p { color: #526075; font-size: 15.5px; }
+
+  /* Cards & Grids */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E2D9C5;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+  }
+  .card h3 { font-size: 18px; color: #0B1F3A; margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: #526075; }
+
+  /* Interactive Tabs & Filter Bars */
+  .tab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab-btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1.5px solid #E2D9C5;
+    background: #FFFFFF;
+    color: #1E293B;
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: #0B1F3A;
+    color: #FFFFFF;
+    border-color: #0B1F3A;
+  }
+  .chapter-list { list-style: none; margin-top: 10px; }
+  .chapter-list li {
+    padding: 8px 10px;
+    border-bottom: 1px solid #E2D9C5;
+    font-size: 14.5px;
+  }
+  .chapter-list li:last-child { border-bottom: none; }
+
+  .filter-bar {
+    background: #FFFFFF;
+    border: 1px solid #E2D9C5;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .filter-bar select, .filter-bar input {
+    padding: 9px 12px;
+    border: 1px solid #E2D9C5;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #FFFFFF;
+    color: #0F172A;
+    min-width: 145px;
+  }
+  .item-meta {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .chip {
+    font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 5px;
+    background: #FEF3C7; color: #926A1B;
+  }
+  .chip.dark { background: #0B1F3A; color: #FFFFFF; }
+  .dl-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    background: #0B1F3A;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+  }
+
+  /* Fees */
+  .price-big { font-size: 28px; font-weight: 900; color: #0B1F3A; margin: 8px 0; }
+  .price-row {
+    display: flex; justify-content: space-between; padding: 9px 0;
+    border-bottom: 1px dashed #E2D9C5; font-size: 15px;
+  }
+  .price-row strong { color: #0B1F3A; }
+
+  /* Form */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; color: #0B1F3A; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; border: 1.5px solid #E2D9C5;
+    border-radius: 7px; font-size: 15px;
+  }
+
+  /* Footer */
+  footer {
+    background: #0F172A;
+    color: #CBD5E1;
+    padding: 36px 20px 24px 20px;
+    font-size: 14px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-bottom: 22px; }
+  footer h4 { color: #FFFFFF; margin-bottom: 10px; font-size: 15.5px; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 6px; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 14px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px;
+  }
+
+  /* Admin Preview Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed; inset: 0; background: rgba(15,23,42,0.72);
+    z-index: 100; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #FFFFFF; color: #0F172A; width: 100%; max-width: 820px;
+    max-height: 90vh; overflow-y: auto; border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .modal-head {
+    background: #0F172A; color: #FFFFFF; padding: 16px 22px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-body { padding: 20px 22px; }
+  .close-btn {
+    background: #EF4444; color: #FFFFFF; border: none; padding: 6px 13px;
+    border-radius: 6px; font-weight: 800; cursor: pointer;
+  }
+  .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .admin-tab {
+    padding: 8px 14px; border-radius: 7px; border: 1.5px solid #CBD5E1;
+    background: #F8FAFC; font-weight: 700; cursor: pointer; font-size: 13.5px;
+  }
+  .admin-tab.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+  .admin-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 9px 12px; border: 1px solid #E2E8F0; border-radius: 7px; margin-bottom: 8px;
+    background: #F8FAFC; font-size: 14px;
+  }
+  .del-btn {
+    background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA;
+    padding: 4px 10px; border-radius: 5px; font-weight: 700; cursor: pointer; font-size: 12.5px;
+  }
+  .add-box {
+    background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 9px;
+    padding: 13px; margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .add-box input, .add-box select {
+    padding: 8px 10px; border: 1px solid #93C5FD; border-radius: 6px; font-size: 14px; flex: 1; min-width: 130px;
+  }
+  .add-btn {
+    background: #15803D; color: #FFFFFF; border: none; padding: 8px 16px;
+    border-radius: 6px; font-weight: 800; cursor: pointer;
+  }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .stat-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 9px; padding: 14px; text-align: center; }
+  .stat-card strong { font-size: 24px; color: #1D4ED8; display: block; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .grid-3, .grid-2, .footer-grid, .form-grid, .stat-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 29px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Preview Controls Bar -->
+<div class="demo-ribbon">
+  <div><span class="tag">DESIGN OPTION 1 OF 3 | SAINIK HERITAGE ROYAL</span> &nbsp; Live Interactive Preview for <strong>rbkmathsphysics.in</strong></div>
+  <button class="admin-open-btn" onclick="openAdmin()">Open Sir's Easy Admin Panel (Try Add/Delete Live)</button>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="nav-inner">
+    <div class="brand-wrap">
+      <div class="brand-crest">RBK</div>
+      <div>
+        <div class="brand-title">RBK Maths &amp; Physics Hub</div>
+        <div class="brand-domain">rbkmathsphysics.in | Class 9 &amp; 10 (CBSE | ICSE | MH State)</div>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#syllabus">Syllabus</a>
+      <a href="#books">Books</a>
+      <a href="#papers">Question Papers</a>
+      <a href="#fees">Fees</a>
+      <a href="#enquiry" class="nav-cta">Book Free Demo</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Running Train Announcements Bar -->
+<div class="ticker-bar" title="Hover to pause scrolling notices">
+  <div class="ticker-label">Latest Notices</div>
+  <div class="ticker-track-wrap">
+    <div class="ticker-track" id="noticeTicker"></div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-pill">22 Years Teaching Experience at Sainik School Satara</span>
+      <h1>Master Class 9 &amp; 10 Mathematics &amp; Physics With Sainik School Discipline.</h1>
+      <p class="lead">Structured concept building, board-wise solved question papers, and weekly live Zoom proctored tests exclusively for <strong>CBSE, ICSE &amp; Maharashtra State Board</strong> students.</p>
+      <div class="hero-actions">
+        <a href="#enquiry" class="btn btn-primary">Book a Free Demo Class</a>
+        <a href="#papers" class="btn btn-outline">Explore Question Papers</a>
+        <a href="#enquiry" class="btn btn-wa">WhatsApp Enquiry (+91 81697 00565)</a>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-box">
+          <div class="trust-num">22+ Yrs</div>
+          <div class="trust-lbl">Sainik School Satara Legacy</div>
+        </div>
+        <div class="trust-box">
+          <div class="trust-num">3 Boards</div>
+          <div class="trust-lbl">CBSE, ICSE &amp; State Board</div>
+        </div>
+        <div class="trust-box">
+          <div class="trust-num">Weekly</div>
+          <div class="trust-lbl">Zoom Proctored Tests</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mentor-card">
+      <span class="mentor-badge">Founder &amp; Chief Mentor</span>
+      <h3>Ravindra B. Kadam Sir</h3>
+      <p>Retired TGT Mathematics, <strong>Sainik School Satara</strong> (22 Years Dedicated Teaching &amp; Board Exam Mentoring).</p>
+      <ul class="mentor-list">
+        <li><strong>Core Focus:</strong> Exclusively Standard 9 (Foundation) &amp; Standard 10 (Board Mastery)</li>
+        <li><strong>Subjects:</strong> Mathematics &amp; Physics (Concepts + Numericals + Derivations)</li>
+        <li><strong>Assessment System:</strong> Live Zoom Proctored Tests &amp; Digital Answer Sheet Evaluation</li>
+        <li><strong>Direct Contact:</strong> +91 81697 00565 | ravisunapeakaadi1@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Signature Features -->
+<section id="features">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Why Parents Trust RBK Maths &amp; Physics Hub</div>
+      <h2>Disciplined Learning System Built for 95%+ Board Results</h2>
+      <p>Every student gets structured chapters, curated books, year-wise board papers, and personal evaluation.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Live Zoom Proctored Weekly Tests</h3>
+        <p>Every student writes timed board-pattern tests under live supervision on Zoom, followed by line-by-line digital paper checking and parent score reports.</p>
+      </div>
+      <div class="card">
+        <h3>2. Complete 3-Board Syllabus Depth</h3>
+        <p>Separate focused coverage for CBSE (NCERT), ICSE (CISCE), and Maharashtra State Board (Balbharati) so students never miss board-specific weightage.</p>
+      </div>
+      <div class="card">
+        <h3>3. Curated Books &amp; Year-Wise Papers</h3>
+        <p>Direct student access to Sir's handpicked formula booklets, chapterwise numericals, and Board/Year/Month-wise past question papers updated anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Verified 3-Board Syllabus Explorer -->
+<section id="syllabus" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Verified 2026 to 2027 Curriculum</div>
+      <h2>Class 9 &amp; 10 Board-Wise Maths &amp; Physics Syllabus</h2>
+      <p>Select Board and Class below to inspect every chapter covered in detail.</p>
+    </div>
+    <div class="tab-bar" id="boardTabs">
+      <button class="tab-btn active" onclick="selectBoard('CBSE', this)">CBSE (NCERT)</button>
+      <button class="tab-btn" onclick="selectBoard('ICSE', this)">ICSE (CISCE)</button>
+      <button class="tab-btn" onclick="selectBoard('Maharashtra State Board', this)">Maharashtra State Board</button>
+    </div>
+    <div class="tab-bar" id="classTabs">
+      <button class="tab-btn active" onclick="selectClass('10', this)">Standard 10 (Board Mastery)</button>
+      <button class="tab-btn" onclick="selectClass('9', this)">Standard 9 (Foundation)</button>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 id="mathsTitle">Mathematics Syllabus</h3>
+        <ul class="chapter-list" id="mathsChapters"></ul>
+      </div>
+      <div class="card">
+        <h3 id="physicsTitle">Physics Syllabus</h3>
+        <ul class="chapter-list" id="physicsChapters"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Books Section -->
+<section id="books">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Managed Directly by Ravindra Sir</div>
+      <h2>Recommended Books, Formula Guides &amp; Study Material</h2>
+      <p>Filter books by Board, Class, or Subject. Sir can upload new books or delete old ones in 1 click from the Admin Panel.</p>
+    </div>
+    <div class="filter-bar">
+      <select id="bookBoard" onchange="renderBooks()">
+        <option value="ALL">All Boards</option>
+        <option value="CBSE">CBSE</option>
+        <option value="ICSE">ICSE</option>
+        <option value="Maharashtra State Board">Maharashtra State Board</option>
+      </select>
+      <select id="bookClass" onchange="renderBooks()">
+        <option value="ALL">Class 9 &amp; 10</option>
+        <option value="10">Class 10</option>
+        <option value="9">Class 9</option>
+      </select>
+      <select id="bookSubject" onchange="renderBooks()">
+        <option value="ALL">Maths &amp; Physics</option>
+        <option value="Maths">Mathematics</option>
+        <option value="Physics">Physics</option>
+      </select>
+    </div>
+    <div class="grid-3" id="booksGrid"></div>
+  </div>
+</section>
+
+<!-- Board / Year / Month Question Papers Bank -->
+<section id="papers" class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Board, Year &amp; Month-Wise Archive</div>
+      <h2>Previous Years Question Papers &amp; Mock Tests</h2>
+      <p>Instantly find board papers by Board, Class, Subject, Year, and Month. Fully manageable from Sir's Admin Panel.</p>
+    </div>
+    <div class="filter-bar">
+      <select id="paperBoard" onchange="renderPapers()">
+        <option value="ALL">All Boards</option>
+        <option value="CBSE">CBSE</option>
+        <option value="ICSE">ICSE</option>
+        <option value="Maharashtra State Board">Maharashtra State Board</option>
+      </select>
+      <select id="paperClass" onchange="renderPapers()">
+        <option value="ALL">Class 9 &amp; 10</option>
+        <option value="10">Class 10</option>
+        <option value="9">Class 9</option>
+      </select>
+      <select id="paperSubject" onchange="renderPapers()">
+        <option value="ALL">Maths &amp; Physics</option>
+        <option value="Maths">Mathematics</option>
+        <option value="Physics">Physics</option>
+      </select>
+      <select id="paperYear" onchange="renderPapers()">
+        <option value="ALL">All Years</option>
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+      </select>
+      <select id="paperMonth" onchange="renderPapers()">
+        <option value="ALL">All Months</option>
+        <option value="March">March</option>
+        <option value="July">July</option>
+        <option value="October">October</option>
+      </select>
+    </div>
+    <div class="grid-2" id="papersGrid"></div>
+  </div>
+</section>
+
+<!-- Fee Plans (Razorpay Ready) -->
+<section id="fees">
+  <div class="container">
+    <div class="sec-head">
+      <div class="sec-kicker">Transparent Tuition Plans</div>
+      <h2>Class 9 &amp; Class 10 Batch Fees (Online Payment Ready)</h2>
+      <p>Simple monthly and quarterly options with instant UPI / Card payment receipts sent directly to parent and Sir's email.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <span class="chip">STANDARD 9 FOUNDATION</span>
+        <h3 style="margin-top:8px;">Class 9 Maths &amp; Physics Batches</h3>
+        <div class="price-row"><span>Single Subject (Maths OR Physics)</span><strong>₹1,499 / month</strong></div>
+        <div class="price-row"><span>Combo Pack (Maths + Physics)</span><strong>₹2,499 / month</strong></div>
+        <div class="price-row" style="border:none;"><span>Quarterly Power Pack (3 Months)</span><strong>₹6,499 / 3 mos</strong></div>
+        <a href="#enquiry" class="btn btn-primary" style="width:100%; margin-top:14px;">Enroll / Pay Online (Class 9)</a>
+      </div>
+      <div class="card" style="border: 2px solid #C89B3C;">
+        <span class="chip dark">STANDARD 10 BOARD MASTERY</span>
+        <h3 style="margin-top:8px;">Class 10 Maths &amp; Physics Board Batches</h3>
+        <div class="price-row"><span>Single Subject (Maths OR Physics)</span><strong>₹1,799 / month</strong></div>
+        <div class="price-row"><span>Combo Pack (Maths + Physics)</span><strong>₹2,999 / month</strong></div>
+        <div class="price-row" style="border:none;"><span>Quarterly Board Pack (3 Months)</span><strong>₹7,999 / 3 mos</strong></div>
+        <a href="#enquiry" class="btn btn-primary" style="width:100%; margin-top:14px;">Enroll / Pay Online (Class 10)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Direct Enquiry & WhatsApp-to-Email Bridge -->
+<section id="enquiry" class="alt">
+  <div class="container">
+    <div class="grid-2">
+      <div class="card">
+        <div class="sec-kicker">Instant Parent Enquiry</div>
+        <h3 style="font-size:23px; margin-bottom:10px;">Book Your Free Demo Class</h3>
+        <p style="margin-bottom:14px;">Every enquiry automatically saves to Sir's Google Drive Sheet, sends an email alert to <strong>ravisunapeakaadi1@gmail.com</strong>, and connects on WhatsApp.</p>
+        <form onsubmit="handleEnquiry(event)">
+          <div class="form-grid">
+            <div class="field"><label>Student / Parent Name</label><input id="enqName" required placeholder="e.g., Aarav Deshmukh"></div>
+            <div class="field"><label>WhatsApp Number</label><input id="enqPhone" required placeholder="+91 98XXXXXXXX"></div>
+            <div class="field">
+              <label>Board</label>
+              <select id="enqBoard"><option>CBSE</option><option>ICSE</option><option>Maharashtra State Board</option></select>
+            </div>
+            <div class="field">
+              <label>Class &amp; Subject</label>
+              <select id="enqClass"><option>Class 10 (Maths + Physics)</option><option>Class 10 (Maths Only)</option><option>Class 10 (Physics Only)</option><option>Class 9 (Maths + Physics)</option></select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-wa" style="width:100%; margin-top:14px;">Submit Enquiry &amp; Open WhatsApp</button>
+        </form>
+        <div id="enqStatus" style="margin-top:10px; font-size:14px; font-weight:700; color:#15803D;"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-kicker">Automated Reporting for Ravindra Sir</div>
+        <h3 style="font-size:23px; margin-bottom:10px;">Zero-Hassle Digital Control</h3>
+        <ul class="chapter-list">
+          <li><strong>1. Automatic Google Drive Sheet:</strong> Every parent enquiry and fee registration appears automatically in a clean spreadsheet inside Sir's Google Drive.</li>
+          <li><strong>2. Instant Email Alerts:</strong> Website &amp; WhatsApp enquiries go straight to <code>ravisunapeakaadi1@gmail.com</code> so zero student leads are ever missed.</li>
+          <li><strong>3. Monthly Visitor &amp; Location Report:</strong> On the 1st of every month, an automatic summary of website visitors, cities, and top downloaded papers arrives in Sir's inbox.</li>
+          <li><strong>4. Easy Upload &amp; Delete Control:</strong> Add or remove Running Train notices, Books, and Year/Month Question Papers anytime in seconds.</li>
+        </ul>
+        <button class="admin-open-btn" style="margin-top:14px; width:100%; padding:10px;" onclick="openAdmin()">Preview Sir's Easy Admin Dashboard &amp; Monthly Report</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>RBK Maths &amp; Physics Hub (rbkmathsphysics.in)</h4>
+        <p>Guided by Ravindra B. Kadam Sir (Retired TGT Mathematics, 22 Years Teaching Experience at Sainik School Satara). Dedicated to Class 9 &amp; 10 CBSE, ICSE &amp; Maharashtra State Board excellence.</p>
+      </div>
+      <div>
+        <h4>Direct Contact</h4>
+        <ul>
+          <li>Phone / WhatsApp: +91 81697 00565</li>
+          <li>Email: ravisunapeakaadi1@gmail.com</li>
+          <li>Mode: Live Online + Proctored Zoom Tests</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies &amp; Links</h4>
+        <ul>
+          <li><a href="#syllabus">Board-Wise Syllabus</a></li>
+          <li><a href="#papers">Question Papers Bank</a></li>
+          <li>Privacy Policy | Terms | Refund Policy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2027 RBK Maths &amp; Physics Hub (rbkmathsphysics.in). All Rights Reserved.</div>
+      <div>Technology Partner: Nooral.AI</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Interactive Admin Panel Preview Modal -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <strong style="font-size:17px;">Sir's Easy Admin Dashboard (Interactive Demo)</strong>
+        <div style="font-size:12.5px; color:#94A3B8;">Add or delete notices, books, or papers below and see the website update live!</div>
+      </div>
+      <button class="close-btn" onclick="closeAdmin()">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('tabNotices', this)">1. Running Train Links</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabBooks', this)">2. Books Upload / Delete</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabPapers', this)">3. Question Papers (Board/Yr/Mo)</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabReport', this)">4. Monthly Visitor Report</button>
+      </div>
+
+      <!-- Tab 1: Running Train -->
+      <div id="tabNotices" class="admin-panel active">
+        <div class="add-box">
+          <input id="newNoticeText" placeholder="Type new scrolling notice (e.g., New CBSE 2026 Mock Test Link Added!)">
+          <input id="newNoticeUrl" placeholder="Link URL (optional, e.g., #papers)" style="max-width:200px;">
+          <button class="add-btn" onclick="addNotice()">+ Add to Running Train</button>
+        </div>
+        <div id="adminNoticeList"></div>
+      </div>
+
+      <!-- Tab 2: Books -->
+      <div id="tabBooks" class="admin-panel">
+        <div class="add-box">
+          <input id="newBookTitle" placeholder="Book / Notes Title (e.g., Class 10 Optics Formula Sheet)">
+          <select id="newBookBoard"><option>CBSE</option><option>ICSE</option><option>Maharashtra State Board</option></select>
+          <select id="newBookCls" style="max-width:110px;"><option value="10">Class 10</option><option value="9">Class 9</option></select>
+          <select id="newBookSub" style="max-width:120px;"><option>Maths</option><option>Physics</option></select>
+          <button class="add-btn" onclick="addBook()">+ Upload Book</button>
+        </div>
+        <div id="adminBookList"></div>
+      </div>
+
+      <!-- Tab 3: Question Papers -->
+      <div id="tabPapers" class="admin-panel">
+        <div class="add-box">
+          <input id="newPaperTitle" placeholder="Paper Title (e.g., CBSE Class 10 Physics Board Paper)">
+          <select id="newPaperBoard"><option>CBSE</option><option>ICSE</option><option>Maharashtra State Board</option></select>
+          <select id="newPaperCls" style="max-width:105px;"><option value="10">Class 10</option><option value="9">Class 9</option></select>
+          <select id="newPaperSub" style="max-width:115px;"><option>Maths</option><option>Physics</option></select>
+          <select id="newPaperYear" style="max-width:95px;"><option>2026</option><option>2025</option><option>2024</option></select>
+          <select id="newPaperMonth" style="max-width:115px;"><option>March</option><option>July</option><option>October</option></select>
+          <button class="add-btn" onclick="addPaper()">+ Add Paper</button>
+        </div>
+        <div id="adminPaperList"></div>
+      </div>
+
+      <!-- Tab 4: Monthly Visitor Analytics Sample -->
+      <div id="tabReport" class="admin-panel">
+        <p style="font-size:14px; margin-bottom:12px; color:#334155;">Auto-emailed on the <strong>1st of every month</strong> to <strong>ravisunapeakaadi1@gmail.com</strong>:</p>
+        <div class="stat-grid">
+          <div class="stat-card"><strong>1,420</strong><span>Monthly Website Visitors</span></div>
+          <div class="stat-card"><strong>386</strong><span>Question Papers Downloaded</span></div>
+          <div class="stat-card"><strong>42</strong><span>Parent Enquiries Logged</span></div>
+        </div>
+        <div class="admin-row"><span><strong>Top Visitor Locations:</strong> Satara (38%), Pune (29%), Mumbai (16%), Kolhapur (10%), Other India (7%)</span></div>
+        <div class="admin-row"><span><strong>Most Popular Section:</strong> Class 10 CBSE &amp; SSC March Board Question Papers</span></div>
+        <div class="admin-row"><span><strong>Google Sheet Sync Status:</strong> Active &amp; Connected to Sir's Google Drive</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SYLLABUS = {"CBSE": {"9": {"Maths": ["1. Number Systems", "2. Polynomials", "3. Coordinate Geometry", "4. Linear Equations in Two Variables", "5. Introduction to Euclid's Geometry", "6. Lines and Angles", "7. Triangles", "8. Quadrilaterals", "9. Circles", "10. Heron's Formula", "11. Surface Areas and Volumes", "12. Statistics"], "Physics": ["1. Motion (Distance, Displacement, Velocity & Graphs)", "2. Force and Laws of Motion (Newton's Laws & Momentum)", "3. Gravitation (Universal Law, Free Fall, Thrust & Pressure)", "4. Work and Energy (Kinetic, Potential & Power)", "5. Sound (Wave Propagation, Echo & Ultrasound)"]}, "10": {"Maths": ["1. Real Numbers", "2. Polynomials", "3. Pair of Linear Equations in Two Variables", "4. Quadratic Equations", "5. Arithmetic Progressions", "6. Triangles", "7. Coordinate Geometry", "8. Introduction to Trigonometry", "9. Some Applications of Trigonometry", "10. Circles", "11. Areas Related to Circles", "12. Surface Areas and Volumes", "13. Statistics", "14. Probability"], "Physics": ["1. Light: Reflection and Refraction (Mirrors, Lenses & Ray Diagrams)", "2. Human Eye and the Colourful World (Defects, Prism & Dispersion)", "3. Electricity (Ohm's Law, Resistance, Circuits & Heating Effect)", "4. Magnetic Effects of Electric Current (Field Lines, Solenoid & Domestic Circuits)"]}}, "ICSE": {"9": {"Maths": ["1. Pure Arithmetic (Rational & Irrational Numbers)", "2. Commercial Mathematics (Compound Interest)", "3. Algebra (Expansions, Factorisation, Simultaneous Equations, Indices, Logarithms)", "4. Geometry (Triangles, Mid-point Theorem, Pythagoras, Rectilinear Figures, Circle)", "5. Statistics (Mean & Median)", "6. Mensuration (2D Area/Perimeter & 3D Solids)", "7. Trigonometry (Ratios & Standard Angles)", "8. Coordinate Geometry (Graphs & Distance Formula)"], "Physics": ["1. Measurements & Experimentation (Vernier Callipers, Screw Gauge)", "2. Motion in One Dimension", "3. Laws of Motion", "4. Fluids (Pascal's Law, Archimedes' Principle)", "5. Heat and Energy", "6. Light (Plane & Spherical Mirrors)", "7. Sound", "8. Electricity and Magnetism"]}, "10": {"Maths": ["1. Commercial Mathematics (GST, Banking RD, Shares & Dividends)", "2. Algebra (Linear Inequations, Quadratic, Ratio, Factor Theorem, Matrices, AP/GP, Line Eq.)", "3. Geometry (Similarity, Loci, Circles & Tangents, Constructions)", "4. Mensuration (Cylinder, Cone, Sphere & Combined Solids)", "5. Trigonometry (Identities, Heights & Distances)", "6. Statistics (Mean, Median, Mode, Histograms & Ogives)", "7. Probability"], "Physics": ["1. Force, Work, Power, Energy & Machines (Torque, Pulleys, Levers)", "2. Light (Refraction, TIR, Lenses & Spectrum)", "3. Sound (Echoes, Resonance & Vibrations)", "4. Electricity & Magnetism (Ohm's Law, Household Circuits, Motors & Transformers)", "5. Heat (Calorimetry, Specific & Latent Heat)", "6. Modern Physics (Radioactivity & Nuclear Energy)"]}}, "Maharashtra State Board": {"9": {"Maths": ["Part 1 (Algebra): 1. Sets | 2. Real Numbers | 3. Polynomials | 4. Ratio & Proportion | 5. Linear Equations in Two Variables | 6. Financial Planning | 7. Statistics", "Part 2 (Geometry): 1. Basic Concepts | 2. Parallel Lines | 3. Triangles | 4. Constructions | 5. Quadrilaterals | 6. Circle | 7. Co-ordinate Geometry | 8. Trigonometry | 9. Surface Area & Volume"], "Physics": ["1. Laws of Motion", "2. Work and Energy", "3. Current Electricity", "4. Reflection of Light", "5. Study of Sound", "6. Observing Space: Telescopes"]}, "10": {"Maths": ["SSC Part 1 (Algebra): 1. Linear Equations | 2. Quadratic Equations | 3. Arithmetic Progression | 4. Financial Planning | 5. Probability | 6. Statistics", "SSC Part 2 (Geometry): 1. Similarity | 2. Pythagoras Theorem | 3. Circle | 4. Geometric Constructions | 5. Co-ordinate Geometry | 6. Trigonometry | 7. Mensuration"], "Physics": ["1. Gravitation", "2. Effects of Electric Current", "3. Heat", "4. Refraction of Light", "5. Lenses", "6. Space Missions"]}}};
+let notices = [{"id": 1, "text": "Admissions Open for 2027-28 Batch (Class 9 & 10: CBSE, ICSE & State Board) - Book Free Demo!", "url": "#enquiry"}, {"id": 2, "text": "New 2026 Board Question Papers & Solved Numericals Uploaded for Class 10 Maths & Physics", "url": "#papers"}, {"id": 3, "text": "Weekly Live Zoom Proctored Mock Tests Every Sunday (8:00 AM IST) with Digital Paper Checking", "url": "#features"}, {"id": 4, "text": "Free Formula Master Handbook (Class 9 & 10) Now Available in Books Section", "url": "#books"}];
+let books = [{"id": 1, "title": "RBK Class 10 Maths Complete Formula & Theorem Handbook", "board": "CBSE", "cls": "10", "subject": "Maths", "type": "PDF Handbook (48 Pages)"}, {"id": 2, "title": "Class 10 Physics Numericals Master Workbook (Optics & Electricity)", "board": "CBSE", "cls": "10", "subject": "Physics", "type": "Solved Workbook PDF"}, {"id": 3, "title": "ICSE Class 10 Concise Physics Key Derivations & Diagrams", "board": "ICSE", "cls": "10", "subject": "Physics", "type": "Revision Guide PDF"}, {"id": 4, "title": "ICSE Class 9 Foundation Mathematics Practice Sheets", "board": "ICSE", "cls": "9", "subject": "Maths", "type": "Practice Book PDF"}, {"id": 5, "title": "Maharashtra SSC Class 10 Algebra & Geometry Chapterwise Notes", "board": "Maharashtra State Board", "cls": "10", "subject": "Maths", "type": "Board Notes PDF"}, {"id": 6, "title": "Class 9 Physics Motion, Laws & Gravitation Concept Builder", "board": "Maharashtra State Board", "cls": "9", "subject": "Physics", "type": "Concept Guide PDF"}];
+let papers = [{"id": 1, "title": "CBSE Class 10 Mathematics (Standard) Board Question Paper", "board": "CBSE", "cls": "10", "subject": "Maths", "year": "2026", "month": "March"}, {"id": 2, "title": "CBSE Class 10 Science (Physics Section) Solved Paper", "board": "CBSE", "cls": "10", "subject": "Physics", "year": "2026", "month": "March"}, {"id": 3, "title": "CBSE Class 10 Mathematics Prelim Mock Test Series Set A", "board": "CBSE", "cls": "10", "subject": "Maths", "year": "2025", "month": "October"}, {"id": 4, "title": "ICSE Class 10 Physics (Science Paper 1) Board Examination", "board": "ICSE", "cls": "10", "subject": "Physics", "year": "2026", "month": "March"}, {"id": 5, "title": "ICSE Class 10 Mathematics Board Question Paper", "board": "ICSE", "cls": "10", "subject": "Maths", "year": "2025", "month": "March"}, {"id": 6, "title": "ICSE Class 9 Physics Annual Assessment Paper", "board": "ICSE", "cls": "9", "subject": "Physics", "year": "2025", "month": "March"}, {"id": 7, "title": "Maharashtra SSC Class 10 Maths Part 1 (Algebra) Board Paper", "board": "Maharashtra State Board", "cls": "10", "subject": "Maths", "year": "2026", "month": "March"}, {"id": 8, "title": "Maharashtra SSC Class 10 Maths Part 2 (Geometry) Board Paper", "board": "Maharashtra State Board", "cls": "10", "subject": "Maths", "year": "2025", "month": "July"}, {"id": 9, "title": "Maharashtra SSC Class 10 Science Part 1 (Physics) Board Paper", "board": "Maharashtra State Board", "cls": "10", "subject": "Physics", "year": "2025", "month": "March"}, {"id": 10, "title": "Class 9 CBSE Mathematics Half-Yearly Practice Paper", "board": "CBSE", "cls": "9", "subject": "Maths", "year": "2025", "month": "October"}];
+let curBoard = "CBSE", curClass = "10";
+
+function renderTicker() {
+  const el = document.getElementById("noticeTicker");
+  const row = notices.map(n => `<a class="ticker-item" href="${n.url || '#'}">&#9733; ${n.text}</a>`).join("");
+  el.innerHTML = row + row;
+  const adminEl = document.getElementById("adminNoticeList");
+  adminEl.innerHTML = notices.map(n => `<div class="admin-row"><span>${n.text}</span><button class="del-btn" onclick="delNotice(${n.id})">Delete</button></div>`).join("");
+}
+function addNotice() {
+  const txt = document.getElementById("newNoticeText").value.trim();
+  const url = document.getElementById("newNoticeUrl").value.trim() || "#enquiry";
+  if (!txt) return;
+  notices.unshift({id: Date.now(), text: txt, url});
+  document.getElementById("newNoticeText").value = "";
+  renderTicker();
+}
+function delNotice(id) { notices = notices.filter(n => n.id !== id); renderTicker(); }
+
+function selectBoard(b, btn) {
+  curBoard = b;
+  document.querySelectorAll("#boardTabs .tab-btn").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  renderSyllabus();
+}
+function selectClass(c, btn) {
+  curClass = c;
+  document.querySelectorAll("#classTabs .tab-btn").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  renderSyllabus();
+}
+function renderSyllabus() {
+  const data = SYLLABUS[curBoard][curClass];
+  document.getElementById("mathsTitle").textContent = `${curBoard} | Class ${curClass} Mathematics`;
+  document.getElementById("physicsTitle").textContent = `${curBoard} | Class ${curClass} Physics`;
+  document.getElementById("mathsChapters").innerHTML = data.Maths.map(ch => `<li>${ch}</li>`).join("");
+  document.getElementById("physicsChapters").innerHTML = data.Physics.map(ch => `<li>${ch}</li>`).join("");
+}
+
+function renderBooks() {
+  const b = document.getElementById("bookBoard").value;
+  const c = document.getElementById("bookClass").value;
+  const s = document.getElementById("bookSubject").value;
+  const filtered = books.filter(x => (b === "ALL" || x.board === b) && (c === "ALL" || x.cls === c) && (s === "ALL" || x.subject === s));
+  document.getElementById("booksGrid").innerHTML = filtered.length ? filtered.map(x => `
+    <div class="card">
+      <div class="item-meta"><span class="chip dark">${x.board}</span><span class="chip">Class ${x.cls}</span><span class="chip">${x.subject}</span></div>
+      <h3>${x.title}</h3>
+      <p>${x.type}</p>
+      <button class="dl-btn" onclick="alert('Demo Preview: Opens/downloads PDF directly from rbkmathsphysics.in')">View / Download PDF</button>
+    </div>`).join("") : "<p>No books match this filter yet.</p>";
+  document.getElementById("adminBookList").innerHTML = books.map(x => `<div class="admin-row"><span><strong>${x.title}</strong> (${x.board}, Class ${x.cls}, ${x.subject})</span><button class="del-btn" onclick="delBook(${x.id})">Delete</button></div>`).join("");
+}
+function addBook() {
+  const title = document.getElementById("newBookTitle").value.trim();
+  if (!title) return;
+  books.unshift({id: Date.now(), title, board: document.getElementById("newBookBoard").value, cls: document.getElementById("newBookCls").value, subject: document.getElementById("newBookSub").value, type: "Uploaded PDF Resource"});
+  document.getElementById("newBookTitle").value = "";
+  renderBooks();
+}
+function delBook(id) { books = books.filter(x => x.id !== id); renderBooks(); }
+
+function renderPapers() {
+  const b = document.getElementById("paperBoard").value;
+  const c = document.getElementById("paperClass").value;
+  const s = document.getElementById("paperSubject").value;
+  const y = document.getElementById("paperYear").value;
+  const m = document.getElementById("paperMonth").value;
+  const filtered = papers.filter(x => (b === "ALL" || x.board === b) && (c === "ALL" || x.cls === c) && (s === "ALL" || x.subject === s) && (y === "ALL" || x.year === y) && (m === "ALL" || x.month === m));
+  document.getElementById("papersGrid").innerHTML = filtered.length ? filtered.map(x => `
+    <div class="card">
+      <div class="item-meta"><span class="chip dark">${x.board}</span><span class="chip">Class ${x.cls}</span><span class="chip">${x.subject}</span><span class="chip">${x.month} ${x.year}</span></div>
+      <h3>${x.title}</h3>
+      <button class="dl-btn" onclick="alert('Demo Preview: Downloads ${x.board} ${x.month} ${x.year} Question Paper PDF')">Download Question Paper PDF</button>
+    </div>`).join("") : "<p>No question papers match this exact filter.</p>";
+  document.getElementById("adminPaperList").innerHTML = papers.map(x => `<div class="admin-row"><span><strong>${x.title}</strong> (${x.board} | Cls ${x.cls} | ${x.subject} | ${x.month} ${x.year})</span><button class="del-btn" onclick="delPaper(${x.id})">Delete</button></div>`).join("");
+}
+function addPaper() {
+  const title = document.getElementById("newPaperTitle").value.trim();
+  if (!title) return;
+  papers.unshift({id: Date.now(), title, board: document.getElementById("newPaperBoard").value, cls: document.getElementById("newPaperCls").value, subject: document.getElementById("newPaperSub").value, year: document.getElementById("newPaperYear").value, month: document.getElementById("newPaperMonth").value});
+  document.getElementById("newPaperTitle").value = "";
+  renderPapers();
+}
+function delPaper(id) { papers = papers.filter(x => x.id !== id); renderPapers(); }
+
+function handleEnquiry(e) {
+  e.preventDefault();
+  const n = document.getElementById("enqName").value;
+  const b = document.getElementById("enqBoard").value;
+  const c = document.getElementById("enqClass").value;
+  document.getElementById("enqStatus").textContent = `Demo Success! Enquiry for ${n} (${b}, ${c}) logged to Sir's Google Sheet & emailed to ravisunapeakaadi1@gmail.com.`;
+}
+
+function openAdmin() { document.getElementById("adminModal").classList.add("open"); }
+function closeAdmin() { document.getElementById("adminModal").classList.remove("open"); }
+function switchAdminTab(id, btn) {
+  document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+
+renderTicker(); renderSyllabus(); renderBooks(); renderPapers();
+</script>
+</body>
+</html>
