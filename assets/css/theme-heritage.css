@@ -1,0 +1,105 @@
+/* Theme 1: Royal Sainik Heritage - Prestigious Academy (Navy, Ceremonial Gold, Warm Ivory) */
+:root {
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --bg-page: #FAF7F0;
+  --bg-section-alt: #F3EDE0;
+  --surface: #FFFFFF;
+  --surface-alt: #F7F2E7;
+
+  --text-main: #243042;
+  --text-heading: #0B1F3A;
+  --text-muted: #526075;
+  --border-subtle: #E4DAC4;
+
+  --accent: #B3811C;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: #F9F0D9;
+
+  --ticker-bg: #071529;
+  --ticker-fg: #F5ECD7;
+  --ticker-border: rgba(212, 165, 55, 0.32);
+  --ticker-pill-bg: #D4A537;
+  --ticker-pill-fg: #071529;
+
+  --header-bg: rgba(11, 31, 58, 0.96);
+  --header-fg: #FAF7F0;
+  --header-muted: #CBD5E1;
+  --emblem-bg: linear-gradient(135deg, #D4A537, #9E6F10);
+  --emblem-fg: #071529;
+
+  --btn-primary-bg: #0B1F3A;
+  --btn-primary-fg: #FAF7F0;
+  --btn-outline-fg: #0B1F3A;
+  --btn-outline-border: #C5B48F;
+
+  --radius-btn: 8px;
+  --radius-card: 14px;
+  --shadow-sm: 0 2px 10px rgba(11, 31, 58, 0.06);
+  --shadow-md: 0 10px 28px rgba(11, 31, 58, 0.11);
+  --shadow-lg: 0 22px 50px rgba(7, 21, 41, 0.32);
+
+  --hero-bg: #0B1F3A;
+  --hero-fg: #FFFDF8;
+  --hero-muted: #DCE4F0;
+  --hero-img-opacity: 0.50;
+  --hero-overlay: linear-gradient(108deg, rgba(11, 31, 58, 0.92) 0%, rgba(11, 31, 58, 0.72) 54%, rgba(11, 31, 58, 0.40) 100%);
+  --hero-badge-bg: rgba(212, 165, 55, 0.16);
+  --hero-badge-fg: #F5D076;
+  --hero-badge-border: rgba(212, 165, 55, 0.48);
+  --hero-fact-bg: rgba(255, 253, 248, 0.08);
+  --hero-fact-border: rgba(212, 165, 55, 0.28);
+  --hero-accent: #F5D076;
+
+  --mentor-card-bg: #FFFDF8;
+  --mentor-card-fg: #0B1F3A;
+  --mentor-card-border: #D4A537;
+
+  --footer-bg: #071529;
+  --footer-fg: #FAF7F0;
+  --footer-muted: #B6C2D4;
+}
+
+/* Royal Heritage Distinctive Accents */
+.site-header { border-bottom: 2px solid #D4A537; }
+.site-header .btn-primary { background: #D4A537; color: #071529; }
+.site-header .btn-outline { color: #FAF7F0; border-color: rgba(212, 165, 55, 0.55); }
+.site-header .btn-outline:hover { background: rgba(212, 165, 55, 0.15); }
+
+.hero .btn-primary { background: linear-gradient(135deg, #D9AA3C, #B6831B); color: #071529; font-weight: 800; }
+.hero .btn-outline { color: #FFFDF8; border-color: rgba(245, 208, 118, 0.55); }
+.hero .btn-outline:hover { background: rgba(245, 208, 118, 0.14); }
+
+.mentor-card {
+  position: relative;
+  border-top: 5px solid #D4A537;
+}
+.card {
+  border-top: 3px solid rgba(179, 129, 28, 0.35);
+}
+.batch-card.featured {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFFFFF 100%);
+  border-width: 2px;
+  border-color: #C9962B;
+}
+.sec-head h2 {
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+.sec-head h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, #D4A537, transparent);
+  margin-top: 0.55rem;
+  border-radius: 2px;
+}
+.trust-strip {
+  background: #102A4C;
+  color: #FAF7F0;
+  border-bottom: 2px solid #D4A537;
+}
+.trust-strip .trust-val { color: #F5D076; }
+.trust-strip .trust-lbl { color: #CBD5E1; }

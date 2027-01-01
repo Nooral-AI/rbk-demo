@@ -1,0 +1,86 @@
+/* Theme 2: Modern Bright Clarity - Daylight Flagship (Pure White, Sky Blue, Royal Cobalt, Emerald) */
+:root {
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --bg-page: #FFFFFF;
+  --bg-section-alt: #F0F9FF;
+  --surface: #FFFFFF;
+  --surface-alt: #F8FAFC;
+
+  --text-main: #1E293B;
+  --text-heading: #0F172A;
+  --text-muted: #475569;
+  --border-subtle: #DBEAFE;
+
+  --accent: #1D4ED8;
+  --accent-contrast: #FFFFFF;
+  --accent-soft: #DBEAFE;
+
+  --ticker-bg: #1E3A8A;
+  --ticker-fg: #EFF6FF;
+  --ticker-border: #1D4ED8;
+  --ticker-pill-bg: #10B981;
+  --ticker-pill-fg: #FFFFFF;
+
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --header-fg: #0F172A;
+  --header-muted: #475569;
+  --emblem-bg: linear-gradient(135deg, #1D4ED8, #0284C7);
+  --emblem-fg: #FFFFFF;
+
+  --btn-primary-bg: #1D4ED8;
+  --btn-primary-fg: #FFFFFF;
+  --btn-outline-fg: #1E3A8A;
+  --btn-outline-border: #93C5FD;
+
+  --radius-btn: 12px;
+  --radius-card: 18px;
+  --shadow-sm: 0 2px 10px rgba(29, 78, 216, 0.06);
+  --shadow-md: 0 12px 30px rgba(29, 78, 216, 0.12);
+  --shadow-lg: 0 24px 55px rgba(15, 23, 42, 0.14);
+
+  --hero-bg: #F0F9FF;
+  --hero-fg: #0F172A;
+  --hero-muted: #334155;
+  --hero-img-opacity: 0.56;
+  --hero-overlay: linear-gradient(105deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 249, 255, 0.78) 54%, rgba(224, 242, 254, 0.44) 100%);
+  --hero-badge-bg: #ECFDF5;
+  --hero-badge-fg: #047857;
+  --hero-badge-border: #A7F3D0;
+  --hero-fact-bg: rgba(255, 255, 255, 0.90);
+  --hero-fact-border: #BFDBFE;
+  --hero-accent: #1D4ED8;
+
+  --mentor-card-bg: #FFFFFF;
+  --mentor-card-fg: #0F172A;
+  --mentor-card-border: #BFDBFE;
+
+  --footer-bg: #0F172A;
+  --footer-fg: #F8FAFC;
+  --footer-muted: #94A3B8;
+}
+
+/* Modern Bright Clarity Distinctive Accents */
+.hero h1 { font-weight: 800; letter-spacing: -0.03em; }
+.hero .btn-outline { background: rgba(255, 255, 255, 0.85); color: #1E3A8A; border-color: #93C5FD; }
+.hero .btn-outline:hover { background: #EFF6FF; }
+.hero-fact { box-shadow: 0 4px 14px rgba(29, 78, 216, 0.06); }
+.live-clock-bar { background: #FFFFFF; border-color: #93C5FD; box-shadow: 0 4px 14px rgba(29, 78, 216, 0.08); }
+
+.mentor-photo-wrap { border-color: #1D4ED8; }
+.mentor-exp-badge { background: rgba(15, 23, 42, 0.90); }
+.mentor-exp-badge .yrs { color: #34D399; }
+
+.step-num { background: linear-gradient(135deg, #DBEAFE, #D1FAE5); color: #1D4ED8; }
+.batch-card.featured {
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 45%);
+  border-color: #1D4ED8;
+}
+.pill { background: #DBEAFE; color: #1E40AF; }
+.trust-strip {
+  background: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 55%, #0284C7 100%);
+  color: #FFFFFF;
+}
+.trust-strip .trust-val { color: #A7F3D0; }
+.trust-strip .trust-lbl { color: #E0F2FE; }

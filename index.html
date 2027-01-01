@@ -1,75 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RBK Maths &amp; Physics Hub | Select Your Preferred Website Design</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0F172A; color: #F8FAFC; min-height: 100vh; padding: 28px 18px; }
-  .wrap { max-width: 960px; margin: 0 auto; }
-  .top { text-align: center; margin-bottom: 28px; }
-  .pill { display: inline-block; background: #0284C7; color: #fff; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 10px; }
-  h1 { font-size: 28px; margin-bottom: 8px; }
-  p.sub { color: #CBD5E1; font-size: 15.5px; max-width: 680px; margin: 0 auto; line-height: 1.5; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
-  .card { background: #1E293B; border: 1.5px solid #334155; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-  .card.rec { border-color: #F59E0B; }
-  .swatch { height: 10px; border-radius: 6px; margin-bottom: 14px; }
-  .s1 { background: linear-gradient(90deg, #0B1F3A 60%, #C89B3C 60%); }
-  .s2 { background: linear-gradient(90deg, #1D4ED8 60%, #059669 60%); }
-  .s3 { background: linear-gradient(90deg, #0F172A 60%, #F59E0B 60%); }
-  .tag { font-size: 11.5px; font-weight: 800; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-  .card.rec .tag { color: #FBBF24; }
-  h2 { font-size: 19px; margin-bottom: 8px; }
-  .desc { font-size: 14px; color: #CBD5E1; line-height: 1.5; margin-bottom: 18px; }
-  .btn { display: block; text-align: center; background: #0284C7; color: #fff; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 800; font-size: 14.5px; }
-  .card.rec .btn { background: #F59E0B; color: #0F172A; }
-  .tip { background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); border-radius: 10px; padding: 15px 18px; margin-top: 24px; font-size: 14px; color: #E0F2FE; line-height: 1.55; }
-  .foot { text-align: center; margin-top: 22px; font-size: 12.5px; color: #94A3B8; }
-  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 23px; } }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBK Maths &amp; Physics Hub | Select Your Website Design (3 Complete Builds)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #071226 0%, #0F203E 45%, #0B1730 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(1220px, 92%); margin-inline: auto; padding: 2.5rem 0 3.2rem 0; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      margin-bottom: 2rem;
+    }
+    .brand-group { display: flex; align-items: center; gap: 0.9rem; }
+    .portrait-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid #D4A537;
+      flex: 0 0 auto;
+    }
+    .portrait-ring img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F5D076;
+      margin-bottom: 0.25rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      margin: 0;
+      line-height: 1.15;
+    }
+    .subtitle { color: #CBD5E1; font-size: 0.92rem; margin: 0.3rem 0 0 0; }
+    .pin-badge {
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.42);
+      color: #67E8F9;
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.45rem;
+      margin-bottom: 2.2rem;
+    }
+    .hub-card {
+      background: #101E38;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .hub-card:hover { transform: translateY(-4px); border-color: #D4A537; }
+    .hub-preview {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+    }
+    .hub-preview > img { width: 100%; height: 100%; object-fit: cover; }
+    .hub-preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 18, 38, 0.18) 0%, rgba(7, 18, 38, 0.86) 100%);
+    }
+    .hub-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7, 18, 38, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #F8FAFC;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .hub-mini-mentor {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .hub-mini-mentor img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid #F5D076;
+    }
+    .hub-mini-mentor strong { display: block; font-size: 0.88rem; color: #FFFFFF; }
+    .hub-mini-mentor span { font-size: 0.76rem; color: #CBD5E1; }
+    .hub-card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .hub-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+    .hub-card-body h2 { font-size: 1.1rem; margin: 0; color: #FFFFFF; }
+    .swatch-row { display: flex; gap: 5px; flex: 0 0 auto; }
+    .swatch { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.45); }
+    .hub-tag { font-size: 0.79rem; font-weight: 700; color: #38BDF8; margin-bottom: 0.55rem; }
+    .hub-card-body p { margin: 0 0 1.2rem 0; font-size: 0.86rem; color: #CBD5E1; line-height: 1.55; flex: 1; }
+    .hub-btn {
+      display: block;
+      text-align: center;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #06B6D4, #2563EB);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      transition: filter 0.15s ease;
+    }
+    .hub-btn:hover { filter: brightness(1.1); }
+    .checklist-box {
+      background: rgba(16, 30, 56, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+    }
+    .checklist-box h3 { margin: 0 0 0.85rem 0; font-size: 1rem; color: #F5D076; }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem 1.2rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.84rem;
+      color: #E2E8F0;
+    }
+    .checks li::before { content: "✓ "; color: #34D399; font-weight: 800; }
+    .hub-foot {
+      margin-top: 1.6rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #94A3B8;
+    }
+    @media (max-width: 960px) {
+      .cards-grid, .checks { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <span class="pill">LIVE INTERACTIVE PREVIEW FOR RAVINDRA KADAM SIR</span>
-    <h1>RBK Maths &amp; Physics Hub (rbkmathsphysics.in)</h1>
-    <p class="sub">Tap any of the 3 live website designs below on your phone or laptop. All 3 include the Running Notice Train, Verified 3-Board Syllabus (CBSE, ICSE &amp; Maharashtra State Board), Books Library, Board/Year/Month Question Papers Bank, and a working preview of Sir's Easy Admin Panel.</p>
-  </div>
-  <div class="grid">
-    <div class="card rec">
-      <div>
-        <div class="swatch s1"></div>
-        <div class="tag">Option 1 (Recommended)</div>
-        <h2>Sainik Heritage Royal</h2>
-        <p class="desc">Prestigious Deep Navy, Ceremonial Gold &amp; Ivory academic theme tailored to 22 years of Sainik School Satara legacy.</p>
+  <main class="wrap">
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="portrait-ring">
+          <img src="assets/img/rbk_sir_portrait.jpg" alt="Ravindra B. Kadam Sir" />
+        </div>
+        <div>
+          <span class="kicker">Live Interactive Production Previews | rbkmathsphysics.in</span>
+          <h1>RBK Maths &amp; Physics Hub</h1>
+          <p class="subtitle">Prepared exclusively for Ravindra B. Kadam Sir (Retired TGT Mathematics, Sainik School Satara)</p>
+        </div>
       </div>
-      <a class="btn" href="./design1.html">Open Live Design 1</a>
-    </div>
-    <div class="card">
-      <div>
-        <div class="swatch s2"></div>
-        <div class="tag">Option 2</div>
-        <h2>Modern Clean Light</h2>
-        <p class="desc">Ultra-bright crisp White, Academic Blue &amp; Emerald theme with high-contrast large typography for effortless reading.</p>
+      <div class="pin-badge">
+        Educator Admin Demo PIN: <strong>rbk2027</strong><br />
+        <span style="font-size:0.74rem;opacity:0.85;">Test Live Running Train, Books &amp; Question Papers in every design</span>
       </div>
-      <a class="btn" href="./design2.html">Open Live Design 2</a>
-    </div>
-    <div class="card">
-      <div>
-        <div class="swatch s3"></div>
-        <div class="tag">Option 3</div>
-        <h2>Physics &amp; Maths Pro</h2>
-        <p class="desc">Bold dark scientific hero with Warm Amber accents transitioning smoothly into bright clean Syllabus, Books &amp; Papers sections.</p>
-      </div>
-      <a class="btn" href="./design3.html">Open Live Design 3</a>
-    </div>
-  </div>
-  <div class="tip">
-    <strong>Try This Inside Any Design:</strong> Tap the yellow <strong>"Open Sir's Easy Admin Panel"</strong> button at the top of any design to test adding/deleting a Running Train notice, uploading a Book, adding a Year/Month Question Paper, and viewing the sample Monthly Visitor &amp; Location Report!
-  </div>
-  <div class="foot">Prepared exclusively for Ravindra B. Kadam Sir by Nooral.AI</div>
-</div>
+    </header>
+
+    <section class="cards-grid" aria-label="Choose a Complete Website Design">
+      
+        <article class="hub-card">
+          <div class="hub-preview">
+            <img src="assets/img/hero_heritage.jpg" alt="Royal Sainik Heritage Hero Preview" loading="eager" />
+            <div class="hub-preview-overlay"></div>
+            <span class="hub-chip">Option 1: Heritage Prestige</span>
+            <div class="hub-mini-mentor">
+              <img src="assets/img/rbk_sir_portrait.jpg" alt="Ravindra B. Kadam Sir" />
+              <div>
+                <strong>RBK Maths &amp; Physics Hub</strong>
+                <span>Royal Sainik Heritage</span>
+              </div>
+            </div>
+          </div>
+          <div class="hub-card-body">
+            <div class="hub-title-row">
+              <h2>Design 1: Royal Sainik Heritage</h2>
+              <div class="swatch-row"><span class="swatch" style="background:#0B1F3A;" title="#0B1F3A"></span><span class="swatch" style="background:#D4A537;" title="#D4A537"></span><span class="swatch" style="background:#FAF7F0;" title="#FAF7F0"></span></div>
+            </div>
+            <div class="hub-tag">Prestigious Sainik School Navy, Ceremonial Gold & Warm Ivory</div>
+            <p>Classic residential-academy elegance honoring 22 years at Sainik School Satara. Serif editorial headings, ceremonial gold accents, and high-trust institutional warmth.</p>
+            <a class="hub-btn" href="design1.html">Open Full Website 1 &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="hub-card">
+          <div class="hub-preview">
+            <img src="assets/img/hero_bright.jpg" alt="Modern Bright Clarity Hero Preview" loading="eager" />
+            <div class="hub-preview-overlay"></div>
+            <span class="hub-chip">Option 2: Bright Daylight Clarity</span>
+            <div class="hub-mini-mentor">
+              <img src="assets/img/rbk_sir_portrait.jpg" alt="Ravindra B. Kadam Sir" />
+              <div>
+                <strong>RBK Maths &amp; Physics Hub</strong>
+                <span>Modern Bright Clarity</span>
+              </div>
+            </div>
+          </div>
+          <div class="hub-card-body">
+            <div class="hub-title-row">
+              <h2>Design 2: Modern Bright Clarity</h2>
+              <div class="swatch-row"><span class="swatch" style="background:#FFFFFF;" title="#FFFFFF"></span><span class="swatch" style="background:#1D4ED8;" title="#1D4ED8"></span><span class="swatch" style="background:#10B981;" title="#10B981"></span></div>
+            </div>
+            <div class="hub-tag">Crisp Daylight White, Sky Blue, Royal Cobalt & Fresh Emerald</div>
+            <p>Ultra-clean, airy daylight coaching portal built for effortless senior readability and instant parent trust. Bright sunlit hero, bold typography, and effortless mobile clarity.</p>
+            <a class="hub-btn" href="design2.html">Open Full Website 2 &rarr;</a>
+          </div>
+        </article>
+        
+        <article class="hub-card">
+          <div class="hub-preview">
+            <img src="assets/img/hero_science.jpg" alt="Science Command Pro Hero Preview" loading="eager" />
+            <div class="hub-preview-overlay"></div>
+            <span class="hub-chip">Option 3: Modern STEM Pro</span>
+            <div class="hub-mini-mentor">
+              <img src="assets/img/rbk_sir_portrait.jpg" alt="Ravindra B. Kadam Sir" />
+              <div>
+                <strong>RBK Maths &amp; Physics Hub</strong>
+                <span>Science Command Pro</span>
+              </div>
+            </div>
+          </div>
+          <div class="hub-card-body">
+            <div class="hub-title-row">
+              <h2>Design 3: Science Command Pro</h2>
+              <div class="swatch-row"><span class="swatch" style="background:#090F1E;" title="#090F1E"></span><span class="swatch" style="background:#06B6D4;" title="#06B6D4"></span><span class="swatch" style="background:#6366F1;" title="#6366F1"></span></div>
+            </div>
+            <div class="hub-tag">Midnight Obsidian, Electric Cyan, Indigo & High-Contrast Reading Cards</div>
+            <p>Modern STEM & Physics Command Center look that energizes Class IX and X students while keeping all 455 formulas and syllabus tables on crisp high-contrast surfaces.</p>
+            <a class="hub-btn" href="design3.html">Open Full Website 3 &rarr;</a>
+          </div>
+        </article>
+        
+    </section>
+
+    <section class="checklist-box" aria-label="Included in All 3 Complete Websites">
+      <h3>100% Built &amp; Live Inside All 3 Complete Websites:</h3>
+      <ul class="checks">
+        <li>Sir's Real HD Portrait &amp; 22-Year Sainik School Satara Identity</li>
+        <li>Exclusively CBSE &amp; Maharashtra State Board (English Medium Only)</li>
+        <li>Updated CBSE Class IX Ganita Manjari + Exploration Grade 9 Science</li>
+        <li>All 4 Real Maharashtra Formula Sheets (455+ Searchable + PDF &amp; DOCX)</li>
+        <li>Exact 4 Evening Live Batches (5:00 PM to 8:00 PM) + IST Countdown</li>
+        <li>Running Train Live Announcement Bar (Admin Add / Delete Instant)</li>
+        <li>Books Manager &amp; Year / Month / Board Question Paper Vault</li>
+        <li>Interactive Maths &amp; Physics Formula Verifier Lab (Bonus Feature)</li>
+        <li>Exact 5-Point Refund Policy + Razorpay Checkout + Monthly Analytics</li>
+      </ul>
+    </section>
+
+    <footer class="hub-foot">
+      Click any full website above to explore every section live on mobile or desktop. Crafted by <strong>Nooral.AI</strong> for <strong>rbkmathsphysics.in</strong>.
+    </footer>
+  </main>
 </body>
 </html>
